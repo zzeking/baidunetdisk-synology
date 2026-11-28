@@ -1,0 +1,20 @@
+# 换行符策略：这个项目里 shell 脚本和 Dockerfile 一旦被转成 CRLF，
+# 容器启动时会直接报 "bad interpreter: /usr/bin/env bash^M"，排查起来很浪费时间。
+# 所以对这几类文件强制 LF，不随 git 的 core.autocrlf 设置变化。
+* text=auto
+
+*.sh            text eol=lf
+*.py            text eol=lf
+*.html          text eol=lf
+*.md            text eol=lf
+*.yml           text eol=lf
+*.json          text eol=lf
+*.txt           text eol=lf
+Dockerfile      text eol=lf
+.dockerignore   text eol=lf
+.gitignore      text eol=lf
+.gitattributes  text eol=lf
+
+# 二进制，不做换行符处理，也不做 diff
+*.png binary
+*.deb binary

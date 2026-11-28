@@ -1,0 +1,9 @@
+# 构建上下文只允许 deb 和 rootfs，避免把工作目录里的解包产物带进镜像
+*.json
+*.txt
+*.md
+*.log
+*.tar.gz
+work/
+docs/
+tools/

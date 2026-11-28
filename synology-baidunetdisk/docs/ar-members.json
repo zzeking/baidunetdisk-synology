@@ -1,0 +1,17 @@
+[
+ {
+  "name": "debian-binary",
+  "size": 4,
+  "mode": "644"
+ },
+ {
+  "name": "control.tar.gz",
+  "size": 4175,
+  "mode": "644"
+ },
+ {
+  "name": "data.tar.bz2",
+  "size": 267296052,
+  "mode": "644"
+ }
+]

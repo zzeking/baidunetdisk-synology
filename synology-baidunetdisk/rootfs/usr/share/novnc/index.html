@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>百度网盘</title>
+<!--
+  这个文件解决两件事：
+  1. Debian 的 novnc 包不自带 index.html，直接访问 http://IP:6080/ 会看到
+     Python 的目录列表（app/ core/ vendor/ …），非常劝退。
+  2. noVNC 默认 resize=off、且不会自动连接，必须手动点「连接」，
+     所以根路径要带上 autoconnect=1 和 resize=scale 这两个参数跳过去。
+
+  跳转用 meta refresh + location.replace 双保险：JS 被拦了也能跳。
+-->
+<meta http-equiv="refresh" content="0; url=vnc.html?autoconnect=1&amp;resize=scale">
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    background: #14171a; color: #c8cdd2;
+    font: 14px/1.7 system-ui, -apple-system, "Microsoft YaHei", sans-serif;
+    text-align: center;
+  }
+  a { color: #63a4ff; }
+</style>
+</head>
+<body>
+  <div>
+    <p>正在连接百度网盘…</p>
+    <p><a href="vnc.html?autoconnect=1&amp;resize=scale">如果没有自动跳转，点这里</a></p>
+  </div>
+<script>
+  location.replace('vnc.html?autoconnect=1&resize=scale');
+</script>
+</body>
+</html>

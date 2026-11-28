@@ -1,0 +1,1172 @@
+[
+ {
+  "path": "opt",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "opt/baidunetdisk",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "opt/baidunetdisk/chrome_crashpad_handler",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 1244496
+ },
+ {
+  "path": "opt/baidunetdisk/chrome-sandbox",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 52808
+ },
+ {
+  "path": "opt/baidunetdisk/baidunetdisk.desktop",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 354
+ },
+ {
+  "path": "opt/baidunetdisk/baidunetdiskv.desktop",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 415
+ },
+ {
+  "path": "opt/baidunetdisk/libbrowserengine.so",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 18097624
+ },
+ {
+  "path": "opt/baidunetdisk/libkernel.so",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 23578488
+ },
+ {
+  "path": "opt/baidunetdisk/snapshot_blob.bin",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 172048
+ },
+ {
+  "path": "opt/baidunetdisk/libbnusdk.so",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021913,
+  "size": 7606480
+ },
+ {
+  "path": "opt/baidunetdisk/locales",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "opt/baidunetdisk/locales/nb.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 351843
+ },
+ {
+  "path": "opt/baidunetdisk/locales/tr.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 378849
+ },
+ {
+  "path": "opt/baidunetdisk/locales/id.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 343378
+ },
+ {
+  "path": "opt/baidunetdisk/locales/en-US.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 320239
+ },
+ {
+  "path": "opt/baidunetdisk/locales/it.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 381444
+ },
+ {
+  "path": "opt/baidunetdisk/locales/sw.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 372464
+ },
+ {
+  "path": "opt/baidunetdisk/locales/th.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 746925
+ },
+ {
+  "path": "opt/baidunetdisk/locales/sv.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 354679
+ },
+ {
+  "path": "opt/baidunetdisk/locales/bn.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 831452
+ },
+ {
+  "path": "opt/baidunetdisk/locales/lv.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 418868
+ },
+ {
+  "path": "opt/baidunetdisk/locales/gu.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 805199
+ },
+ {
+  "path": "opt/baidunetdisk/locales/ur.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 564641
+ },
+ {
+  "path": "opt/baidunetdisk/locales/pt-BR.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 382719
+ },
+ {
+  "path": "opt/baidunetdisk/locales/ms.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 358675
+ },
+ {
+  "path": "opt/baidunetdisk/locales/lt.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 421034
+ },
+ {
+  "path": "opt/baidunetdisk/locales/af.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 347190
+ },
+ {
+  "path": "opt/baidunetdisk/locales/es-419.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 388230
+ },
+ {
+  "path": "opt/baidunetdisk/locales/fr.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 419248
+ },
+ {
+  "path": "opt/baidunetdisk/locales/am.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 564003
+ },
+ {
+  "path": "opt/baidunetdisk/locales/es.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 388377
+ },
+ {
+  "path": "opt/baidunetdisk/locales/pt-PT.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 384624
+ },
+ {
+  "path": "opt/baidunetdisk/locales/ml.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 970067
+ },
+ {
+  "path": "opt/baidunetdisk/locales/zh-CN.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 326178
+ },
+ {
+  "path": "opt/baidunetdisk/locales/fil.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 403146
+ },
+ {
+  "path": "opt/baidunetdisk/locales/en-GB.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 317390
+ },
+ {
+  "path": "opt/baidunetdisk/locales/el.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 705883
+ },
+ {
+  "path": "opt/baidunetdisk/locales/ca.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 393030
+ },
+ {
+  "path": "opt/baidunetdisk/locales/mr.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 790275
+ },
+ {
+  "path": "opt/baidunetdisk/locales/te.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 888459
+ },
+ {
+  "path": "opt/baidunetdisk/locales/kn.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 931109
+ },
+ {
+  "path": "opt/baidunetdisk/locales/vi.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 448567
+ },
+ {
+  "path": "opt/baidunetdisk/locales/hr.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 389520
+ },
+ {
+  "path": "opt/baidunetdisk/locales/pl.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 404694
+ },
+ {
+  "path": "opt/baidunetdisk/locales/ro.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 395712
+ },
+ {
+  "path": "opt/baidunetdisk/locales/zh-TW.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 323397
+ },
+ {
+  "path": "opt/baidunetdisk/locales/nl.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 364151
+ },
+ {
+  "path": "opt/baidunetdisk/locales/cs.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 401679
+ },
+ {
+  "path": "opt/baidunetdisk/locales/hi.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 840940
+ },
+ {
+  "path": "opt/baidunetdisk/locales/ko.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 391838
+ },
+ {
+  "path": "opt/baidunetdisk/locales/ja.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 466246
+ },
+ {
+  "path": "opt/baidunetdisk/locales/ta.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 956851
+ },
+ {
+  "path": "opt/baidunetdisk/locales/bg.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 645704
+ },
+ {
+  "path": "opt/baidunetdisk/locales/de.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 390230
+ },
+ {
+  "path": "opt/baidunetdisk/locales/et.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 349661
+ },
+ {
+  "path": "opt/baidunetdisk/locales/ar.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 615274
+ },
+ {
+  "path": "opt/baidunetdisk/locales/fa.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 569516
+ },
+ {
+  "path": "opt/baidunetdisk/locales/ru.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 648429
+ },
+ {
+  "path": "opt/baidunetdisk/locales/sr.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 609090
+ },
+ {
+  "path": "opt/baidunetdisk/locales/fi.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 358930
+ },
+ {
+  "path": "opt/baidunetdisk/locales/sk.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 408036
+ },
+ {
+  "path": "opt/baidunetdisk/locales/da.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 363662
+ },
+ {
+  "path": "opt/baidunetdisk/locales/hu.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 419787
+ },
+ {
+  "path": "opt/baidunetdisk/locales/sl.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 393279
+ },
+ {
+  "path": "opt/baidunetdisk/locales/he.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 499085
+ },
+ {
+  "path": "opt/baidunetdisk/locales/uk.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 647831
+ },
+ {
+  "path": "opt/baidunetdisk/libvk_swiftshader.so",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 4443656
+ },
+ {
+  "path": "opt/baidunetdisk/libdls.so",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 11164128
+ },
+ {
+  "path": "opt/baidunetdisk/baidunetdisk",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021827,
+  "size": 163362048
+ },
+ {
+  "path": "opt/baidunetdisk/libupdateagent.so",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 6642088
+ },
+ {
+  "path": "opt/baidunetdisk/netdisk_service",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 4787296
+ },
+ {
+  "path": "opt/baidunetdisk/baiduNetdiskContext.conf",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 1928
+ },
+ {
+  "path": "opt/baidunetdisk/libplayer.so",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 29250664
+ },
+ {
+  "path": "opt/baidunetdisk/resources.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 5403451
+ },
+ {
+  "path": "opt/baidunetdisk/chrome_100_percent.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 130358
+ },
+ {
+  "path": "opt/baidunetdisk/chrome_200_percent.pak",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 181772
+ },
+ {
+  "path": "opt/baidunetdisk/resources",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "opt/baidunetdisk/resources/4.wav",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 126764
+ },
+ {
+  "path": "opt/baidunetdisk/resources/BaiduNetdiskModuleList.db-wal",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 0
+ },
+ {
+  "path": "opt/baidunetdisk/resources/3.wav",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 129596
+ },
+ {
+  "path": "opt/baidunetdisk/resources/app.asar.unpacked",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "opt/baidunetdisk/resources/app.asar.unpacked/node_modules",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "opt/baidunetdisk/resources/app.asar.unpacked/node_modules/windows-quiet-hours",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "opt/baidunetdisk/resources/app.asar.unpacked/node_modules/windows-quiet-hours/lib",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "opt/baidunetdisk/resources/app.asar.unpacked/node_modules/windows-quiet-hours/lib/index.js",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021820,
+  "size": 301
+ },
+ {
+  "path": "opt/baidunetdisk/resources/app.asar.unpacked/node_modules/windows-quiet-hours/build",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "opt/baidunetdisk/resources/app.asar.unpacked/node_modules/windows-quiet-hours/build/node_gyp_bins",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "opt/baidunetdisk/resources/app.asar.unpacked/node_modules/windows-quiet-hours/build/node_gyp_bins/python3",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021820,
+  "size": 11336
+ },
+ {
+  "path": "opt/baidunetdisk/resources/app.asar.unpacked/node_modules/windows-quiet-hours/build/Release",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "opt/baidunetdisk/resources/app.asar.unpacked/node_modules/windows-quiet-hours/build/Release/quiethours.node",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021820,
+  "size": 7472
+ },
+ {
+  "path": "opt/baidunetdisk/resources/app.asar.unpacked/node_modules/windows-quiet-hours/LICENSE",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021820,
+  "size": 1101
+ },
+ {
+  "path": "opt/baidunetdisk/resources/app.asar.unpacked/node_modules/windows-quiet-hours/package.json",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021820,
+  "size": 587
+ },
+ {
+  "path": "opt/baidunetdisk/resources/video_player.asar",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021829,
+  "size": 10848627
+ },
+ {
+  "path": "opt/baidunetdisk/resources/version",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021913,
+  "size": 48
+ },
+ {
+  "path": "opt/baidunetdisk/resources/dir.icns",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 365125
+ },
+ {
+  "path": "opt/baidunetdisk/resources/app.asar",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021826,
+  "size": 239012480
+ },
+ {
+  "path": "opt/baidunetdisk/resources/default.db",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 3944
+ },
+ {
+  "path": "opt/baidunetdisk/resources/core.asar",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021829,
+  "size": 85708551
+ },
+ {
+  "path": "opt/baidunetdisk/resources/1.wav",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 39336
+ },
+ {
+  "path": "opt/baidunetdisk/resources/cacert.pem",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 301675
+ },
+ {
+  "path": "opt/baidunetdisk/resources/BaiduNetdiskModuleList.db-shm",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 0
+ },
+ {
+  "path": "opt/baidunetdisk/resources/resource.db",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 40752
+ },
+ {
+  "path": "opt/baidunetdisk/resources/autoback.icns",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 340374
+ },
+ {
+  "path": "opt/baidunetdisk/resources/5bc5a1fc2a45d4cb1415284e9905af6b",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 8867757
+ },
+ {
+  "path": "opt/baidunetdisk/resources/2.wav",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 386844
+ },
+ {
+  "path": "opt/baidunetdisk/resources/BaiduNetdiskModuleList.db",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 16384
+ },
+ {
+  "path": "opt/baidunetdisk/baidunetdiskhost",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 6264416
+ },
+ {
+  "path": "opt/baidunetdisk/LICENSE.electron.txt",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 1096
+ },
+ {
+  "path": "opt/baidunetdisk/libEGL.so",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 251936
+ },
+ {
+  "path": "opt/baidunetdisk/libvulkan.so.1",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 6485960
+ },
+ {
+  "path": "opt/baidunetdisk/libGLESv2.so",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 6553032
+ },
+ {
+  "path": "opt/baidunetdisk/icudtl.dat",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 10462432
+ },
+ {
+  "path": "opt/baidunetdisk/libminosagent.so",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 6267736
+ },
+ {
+  "path": "opt/baidunetdisk/LICENSES.chromium.html",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 6809232
+ },
+ {
+  "path": "opt/baidunetdisk/vk_swiftshader_icd.json",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 107
+ },
+ {
+  "path": "opt/baidunetdisk/v8_context_snapshot.bin",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 483224
+ },
+ {
+  "path": "opt/baidunetdisk/libffmpeg.so",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021806,
+  "size": 2968264
+ },
+ {
+  "path": "opt/baidunetdisk/baidunetdisk.svg",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021912,
+  "size": 310263
+ },
+ {
+  "path": "usr",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "usr/share",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "usr/share/applications",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "usr/share/applications/baidunetdisk.desktop",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021913,
+  "size": 248
+ },
+ {
+  "path": "usr/share/doc",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "usr/share/doc/baidunetdisk",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "usr/share/doc/baidunetdisk/changelog.gz",
+  "type": "file",
+  "mode": "0o644",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 146
+ },
+ {
+  "path": "usr/share/icons",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "usr/share/icons/hicolor",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "usr/share/icons/hicolor/scalable",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "usr/share/icons/hicolor/scalable/apps",
+  "type": "dir",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021915,
+  "size": 0
+ },
+ {
+  "path": "usr/share/icons/hicolor/scalable/apps/baidunetdisk.svg",
+  "type": "file",
+  "mode": "0o755",
+  "uid": 0,
+  "gid": 0,
+  "mtime": 1793021205,
+  "size": 310263
+ }
+]

@@ -1,0 +1,987 @@
+[
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "DYN",
+  "interp": "/lib64/ld-linux-x86-64.so.2",
+  "needed": [
+   "libffmpeg.so",
+   "libdl.so.2",
+   "libpthread.so.0",
+   "libgobject-2.0.so.0",
+   "libglib-2.0.so.0",
+   "libgio-2.0.so.0",
+   "libnss3.so",
+   "libnssutil3.so",
+   "libsmime3.so",
+   "libnspr4.so",
+   "libatk-1.0.so.0",
+   "libatk-bridge-2.0.so.0",
+   "libcups.so.2",
+   "libdbus-1.so.3",
+   "libdrm.so.2",
+   "libgtk-3.so.0",
+   "libpango-1.0.so.0",
+   "libcairo.so.2",
+   "libm.so.6",
+   "libX11.so.6",
+   "libXcomposite.so.1",
+   "libXdamage.so.1",
+   "libXext.so.6",
+   "libXfixes.so.3",
+   "libXrandr.so.2",
+   "libgbm.so.1",
+   "libexpat.so.1",
+   "libxcb.so.1",
+   "libxkbcommon.so.0",
+   "libasound.so.2",
+   "libatspi.so.0",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-x86-64.so.2"
+  ],
+  "rpath": [
+   "$ORIGIN"
+  ],
+  "runpath": [],
+  "glibc_min": "2.17",
+  "libcxxabi_min": null,
+  "needs_versions": {
+   "libdl.so.2": [
+    "GLIBC_2.2.5"
+   ],
+   "libpthread.so.0": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3.2",
+    "GLIBC_2.3.3",
+    "GLIBC_2.3.4",
+    "GLIBC_2.12"
+   ],
+   "libnss3.so": [
+    "NSS_3.2",
+    "NSS_3.3",
+    "NSS_3.4",
+    "NSS_3.5",
+    "NSS_3.9.2",
+    "NSS_3.11",
+    "NSS_3.12",
+    "NSS_3.12.1",
+    "NSS_3.22"
+   ],
+   "libnssutil3.so": [
+    "NSSUTIL_3.12.3"
+   ],
+   "libsmime3.so": [
+    "NSS_3.2",
+    "NSS_3.10"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.2.5"
+   ],
+   "libasound.so.2": [
+    "ALSA_0.9",
+    "ALSA_0.9.0rc4"
+   ],
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3",
+    "GLIBC_2.3.2",
+    "GLIBC_2.3.3",
+    "GLIBC_2.3.4",
+    "GLIBC_2.4",
+    "GLIBC_2.6",
+    "GLIBC_2.7",
+    "GLIBC_2.8",
+    "GLIBC_2.9",
+    "GLIBC_2.10",
+    "GLIBC_2.11",
+    "GLIBC_2.14",
+    "GLIBC_2.15",
+    "GLIBC_2.16",
+    "GLIBC_2.17"
+   ],
+   "ld-linux-x86-64.so.2": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3"
+   ]
+  },
+  "rel": "baidunetdisk"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "EXEC",
+  "interp": "/lib64/ld-linux-x86-64.so.2",
+  "needed": [
+   "libpthread.so.0",
+   "libdl.so.2",
+   "libm.so.6",
+   "libc.so.6",
+   "ld-linux-x86-64.so.2"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.17",
+  "libcxxabi_min": null,
+  "needs_versions": {
+   "ld-linux-x86-64.so.2": [
+    "GLIBC_2.3"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.2.5"
+   ],
+   "libpthread.so.0": [
+    "GLIBC_2.3.3",
+    "GLIBC_2.3.2",
+    "GLIBC_2.2.5",
+    "GLIBC_2.4"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.9",
+    "GLIBC_2.8",
+    "GLIBC_2.10",
+    "GLIBC_2.17",
+    "GLIBC_2.3.4",
+    "GLIBC_2.4",
+    "GLIBC_2.3",
+    "GLIBC_2.7",
+    "GLIBC_2.6",
+    "GLIBC_2.14",
+    "GLIBC_2.3.2",
+    "GLIBC_2.2.5"
+   ],
+   "libdl.so.2": [
+    "GLIBC_2.2.5"
+   ]
+  },
+  "rel": "baidunetdiskhost"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "DYN",
+  "interp": "/lib64/ld-linux-x86-64.so.2",
+  "needed": [
+   "libpthread.so.0",
+   "libc.so.6"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.14",
+  "libcxxabi_min": null,
+  "needs_versions": {
+   "libpthread.so.0": [
+    "GLIBC_2.2.5"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3.4",
+    "GLIBC_2.4",
+    "GLIBC_2.14"
+   ]
+  },
+  "rel": "chrome-sandbox"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "DYN",
+  "interp": "/lib64/ld-linux-x86-64.so.2",
+  "needed": [
+   "libdl.so.2",
+   "libpthread.so.0",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-x86-64.so.2"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.17",
+  "libcxxabi_min": null,
+  "needs_versions": {
+   "libdl.so.2": [
+    "GLIBC_2.2.5"
+   ],
+   "libpthread.so.0": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3.2"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.2.5"
+   ],
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3",
+    "GLIBC_2.3.2",
+    "GLIBC_2.3.3",
+    "GLIBC_2.3.4",
+    "GLIBC_2.4",
+    "GLIBC_2.6",
+    "GLIBC_2.7",
+    "GLIBC_2.9",
+    "GLIBC_2.10",
+    "GLIBC_2.14",
+    "GLIBC_2.15",
+    "GLIBC_2.16",
+    "GLIBC_2.17"
+   ],
+   "ld-linux-x86-64.so.2": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3"
+   ]
+  },
+  "rel": "chrome_crashpad_handler"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "DYN",
+  "interp": null,
+  "needed": [
+   "libdl.so.2",
+   "libpthread.so.0",
+   "libgcc_s.so.1",
+   "libc.so.6"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.14",
+  "libcxxabi_min": null,
+  "needs_versions": {
+   "libdl.so.2": [
+    "GLIBC_2.2.5"
+   ],
+   "libpthread.so.0": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3.2"
+   ],
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3",
+    "GLIBC_2.3.3",
+    "GLIBC_2.4",
+    "GLIBC_2.7",
+    "GLIBC_2.14"
+   ]
+  },
+  "rel": "libEGL.so"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "DYN",
+  "interp": null,
+  "needed": [
+   "libdl.so.2",
+   "libpthread.so.0",
+   "libX11.so.6",
+   "libXext.so.6",
+   "libxcb.so.1",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-x86-64.so.2"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.17",
+  "libcxxabi_min": null,
+  "needs_versions": {
+   "libdl.so.2": [
+    "GLIBC_2.2.5"
+   ],
+   "libpthread.so.0": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3.2"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.2.5"
+   ],
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3",
+    "GLIBC_2.3.3",
+    "GLIBC_2.3.4",
+    "GLIBC_2.4",
+    "GLIBC_2.7",
+    "GLIBC_2.14",
+    "GLIBC_2.16",
+    "GLIBC_2.17"
+   ],
+   "ld-linux-x86-64.so.2": [
+    "GLIBC_2.3"
+   ]
+  },
+  "rel": "libGLESv2.so"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "DYN",
+  "interp": null,
+  "needed": [
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-x86-64.so.2"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.17",
+  "libcxxabi_min": "3.4.20",
+  "needs_versions": {
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "ld-linux-x86-64.so.2": [
+    "GLIBC_2.3"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.2.5"
+   ],
+   "libstdc++.so.6": [
+    "GLIBCXX_3.4.20",
+    "CXXABI_1.3.1",
+    "GLIBCXX_3.4.14",
+    "GLIBCXX_3.4.9",
+    "GLIBCXX_3.4.11",
+    "GLIBCXX_3.4.15",
+    "CXXABI_1.3",
+    "GLIBCXX_3.4"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.9",
+    "GLIBC_2.3",
+    "GLIBC_2.7",
+    "GLIBC_2.17",
+    "GLIBC_2.14",
+    "GLIBC_2.8",
+    "GLIBC_2.3.4",
+    "GLIBC_2.3.2",
+    "GLIBC_2.2.5"
+   ]
+  },
+  "rel": "libbnusdk.so"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "DYN",
+  "interp": null,
+  "needed": [
+   "libdbus-1.so.3",
+   "libgtkmm-2.4.so.1",
+   "libatkmm-1.6.so.1",
+   "libgdkmm-2.4.so.1",
+   "libgiomm-2.4.so.1",
+   "libpangomm-1.4.so.1",
+   "libgtk-x11-2.0.so.0",
+   "libglibmm-2.4.so.1",
+   "libcairomm-1.0.so.1",
+   "libsigc-2.0.so.0",
+   "libgdk-x11-2.0.so.0",
+   "libatk-1.0.so.0",
+   "libgio-2.0.so.0",
+   "libpangoft2-1.0.so.0",
+   "libpangocairo-1.0.so.0",
+   "libgdk_pixbuf-2.0.so.0",
+   "libcairo.so.2",
+   "libpango-1.0.so.0",
+   "libfontconfig.so.1",
+   "libgobject-2.0.so.0",
+   "libglib-2.0.so.0",
+   "libfreetype.so.6",
+   "libX11.so.6",
+   "libXfixes.so.3",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libpthread.so.0",
+   "libc.so.6",
+   "ld-linux-x86-64.so.2"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.17",
+  "libcxxabi_min": "3.4.20",
+  "needs_versions": {
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "ld-linux-x86-64.so.2": [
+    "GLIBC_2.3"
+   ],
+   "libdbus-1.so.3": [
+    "LIBDBUS_1_3"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.2.5"
+   ],
+   "libpthread.so.0": [
+    "GLIBC_2.3.3",
+    "GLIBC_2.3.2",
+    "GLIBC_2.2.5"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.8",
+    "GLIBC_2.11",
+    "GLIBC_2.9",
+    "GLIBC_2.17",
+    "GLIBC_2.3.4",
+    "GLIBC_2.3",
+    "GLIBC_2.4",
+    "GLIBC_2.7",
+    "GLIBC_2.14",
+    "GLIBC_2.3.2",
+    "GLIBC_2.2.5"
+   ],
+   "libstdc++.so.6": [
+    "GLIBCXX_3.4.14",
+    "GLIBCXX_3.4.5",
+    "CXXABI_1.3.1",
+    "GLIBCXX_3.4.18",
+    "GLIBCXX_3.4.19",
+    "CXXABI_1.3.5",
+    "GLIBCXX_3.4.11",
+    "GLIBCXX_3.4.15",
+    "GLIBCXX_3.4.9",
+    "CXXABI_1.3",
+    "GLIBCXX_3.4.20",
+    "GLIBCXX_3.4"
+   ]
+  },
+  "rel": "libbrowserengine.so"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "DYN",
+  "interp": null,
+  "needed": [
+   "libpthread.so.0",
+   "libdl.so.2",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-x86-64.so.2"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.17",
+  "libcxxabi_min": "3.4.20",
+  "needs_versions": {
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "ld-linux-x86-64.so.2": [
+    "GLIBC_2.3"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.2.5"
+   ],
+   "libpthread.so.0": [
+    "GLIBC_2.3.3",
+    "GLIBC_2.3.2",
+    "GLIBC_2.4",
+    "GLIBC_2.2.5"
+   ],
+   "libdl.so.2": [
+    "GLIBC_2.2.5"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.8",
+    "GLIBC_2.10",
+    "GLIBC_2.9",
+    "GLIBC_2.17",
+    "GLIBC_2.4",
+    "GLIBC_2.6",
+    "GLIBC_2.3.4",
+    "GLIBC_2.3",
+    "GLIBC_2.7",
+    "GLIBC_2.14",
+    "GLIBC_2.3.2",
+    "GLIBC_2.2.5"
+   ],
+   "libstdc++.so.6": [
+    "GLIBCXX_3.4.18",
+    "CXXABI_1.3.8",
+    "GLIBCXX_3.4.19",
+    "GLIBCXX_3.4.13",
+    "CXXABI_1.3.5",
+    "GLIBCXX_3.4.11",
+    "GLIBCXX_3.4.14",
+    "GLIBCXX_3.4.15",
+    "GLIBCXX_3.4.9",
+    "CXXABI_1.3",
+    "GLIBCXX_3.4.20",
+    "GLIBCXX_3.4.5",
+    "GLIBCXX_3.4"
+   ]
+  },
+  "rel": "libdls.so"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "DYN",
+  "interp": null,
+  "needed": [
+   "libpthread.so.0",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6"
+  ],
+  "rpath": [],
+  "runpath": [
+   "$ORIGIN"
+  ],
+  "glibc_min": "2.17",
+  "libcxxabi_min": null,
+  "needs_versions": {
+   "libpthread.so.0": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3.2"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.2.5"
+   ],
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3",
+    "GLIBC_2.3.3",
+    "GLIBC_2.3.4",
+    "GLIBC_2.4",
+    "GLIBC_2.6",
+    "GLIBC_2.7",
+    "GLIBC_2.14",
+    "GLIBC_2.17"
+   ]
+  },
+  "rel": "libffmpeg.so"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "DYN",
+  "interp": null,
+  "needed": [
+   "libstdc++.so.6",
+   "libatomic.so.1",
+   "libpthread.so.0",
+   "libdl.so.2",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-x86-64.so.2"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.28",
+  "libcxxabi_min": "3.4.23",
+  "needs_versions": {
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "ld-linux-x86-64.so.2": [
+    "GLIBC_2.3"
+   ],
+   "libatomic.so.1": [
+    "LIBATOMIC_1.0"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.2.5"
+   ],
+   "libpthread.so.0": [
+    "GLIBC_2.3.3",
+    "GLIBC_2.3.2",
+    "GLIBC_2.2.5"
+   ],
+   "libdl.so.2": [
+    "GLIBC_2.2.5"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.25",
+    "GLIBC_2.8",
+    "GLIBC_2.10",
+    "GLIBC_2.4",
+    "GLIBC_2.9",
+    "GLIBC_2.17",
+    "GLIBC_2.6",
+    "GLIBC_2.3.4",
+    "GLIBC_2.28",
+    "GLIBC_2.3",
+    "GLIBC_2.7",
+    "GLIBC_2.14",
+    "GLIBC_2.3.2",
+    "GLIBC_2.2.5"
+   ],
+   "libstdc++.so.6": [
+    "GLIBCXX_3.4.6",
+    "GLIBCXX_3.4.19",
+    "GLIBCXX_3.4.23",
+    "GLIBCXX_3.4.5",
+    "CXXABI_1.3.5",
+    "GLIBCXX_3.4.14",
+    "CXXABI_1.3.11",
+    "GLIBCXX_3.4.22",
+    "GLIBCXX_3.4.13",
+    "CXXABI_1.3.3",
+    "GLIBCXX_3.4.18",
+    "GLIBCXX_3.4.21",
+    "GLIBCXX_3.4.15",
+    "GLIBCXX_3.4.11",
+    "GLIBCXX_3.4.9",
+    "CXXABI_1.3",
+    "GLIBCXX_3.4.20",
+    "GLIBCXX_3.4"
+   ]
+  },
+  "rel": "libkernel.so"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "DYN",
+  "interp": null,
+  "needed": [
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-x86-64.so.2"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.17",
+  "libcxxabi_min": "3.4.20",
+  "needs_versions": {
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "ld-linux-x86-64.so.2": [
+    "GLIBC_2.3"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.2.5"
+   ],
+   "libstdc++.so.6": [
+    "GLIBCXX_3.4.20",
+    "CXXABI_1.3.8",
+    "GLIBCXX_3.4.9",
+    "GLIBCXX_3.4.11",
+    "GLIBCXX_3.4.15",
+    "CXXABI_1.3",
+    "GLIBCXX_3.4"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.9",
+    "GLIBC_2.3",
+    "GLIBC_2.7",
+    "GLIBC_2.17",
+    "GLIBC_2.14",
+    "GLIBC_2.8",
+    "GLIBC_2.3.4",
+    "GLIBC_2.3.2",
+    "GLIBC_2.2.5"
+   ]
+  },
+  "rel": "libminosagent.so"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "DYN",
+  "interp": null,
+  "needed": [
+   "libdl.so.2",
+   "libX11.so.6",
+   "libpthread.so.0",
+   "libm.so.6",
+   "libc.so.6",
+   "ld-linux-x86-64.so.2"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.17",
+  "libcxxabi_min": null,
+  "needs_versions": {
+   "ld-linux-x86-64.so.2": [
+    "GLIBC_2.3"
+   ],
+   "libdl.so.2": [
+    "GLIBC_2.2.5"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.2.5"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.9",
+    "GLIBC_2.17",
+    "GLIBC_2.14",
+    "GLIBC_2.7",
+    "GLIBC_2.4",
+    "GLIBC_2.11",
+    "GLIBC_2.3",
+    "GLIBC_2.2.5",
+    "GLIBC_2.3.4"
+   ],
+   "libpthread.so.0": [
+    "GLIBC_2.3.2",
+    "GLIBC_2.2.5"
+   ]
+  },
+  "rel": "libplayer.so"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "DYN",
+  "interp": null,
+  "needed": [
+   "libm.so.6",
+   "libc.so.6",
+   "ld-linux-x86-64.so.2"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.17",
+  "libcxxabi_min": null,
+  "needs_versions": {
+   "ld-linux-x86-64.so.2": [
+    "GLIBC_2.3"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.14",
+    "GLIBC_2.8",
+    "GLIBC_2.3.4",
+    "GLIBC_2.11",
+    "GLIBC_2.3",
+    "GLIBC_2.7",
+    "GLIBC_2.17",
+    "GLIBC_2.3.2",
+    "GLIBC_2.2.5"
+   ]
+  },
+  "rel": "libupdateagent.so"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "DYN",
+  "interp": null,
+  "needed": [
+   "libdl.so.2",
+   "libpthread.so.0",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-x86-64.so.2"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.17",
+  "libcxxabi_min": null,
+  "needs_versions": {
+   "libdl.so.2": [
+    "GLIBC_2.2.5"
+   ],
+   "libpthread.so.0": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3.2",
+    "GLIBC_2.3.4",
+    "GLIBC_2.12"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.2.5"
+   ],
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3",
+    "GLIBC_2.3.3",
+    "GLIBC_2.4",
+    "GLIBC_2.6",
+    "GLIBC_2.7",
+    "GLIBC_2.14",
+    "GLIBC_2.17"
+   ],
+   "ld-linux-x86-64.so.2": [
+    "GLIBC_2.3"
+   ]
+  },
+  "rel": "libvk_swiftshader.so"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "DYN",
+  "interp": null,
+  "needed": [
+   "libdl.so.2",
+   "libpthread.so.0",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.14",
+  "libcxxabi_min": null,
+  "needs_versions": {
+   "libdl.so.2": [
+    "GLIBC_2.2.5"
+   ],
+   "libpthread.so.0": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3.2"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.2.5"
+   ],
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.3",
+    "GLIBC_2.3.3",
+    "GLIBC_2.4",
+    "GLIBC_2.7",
+    "GLIBC_2.14"
+   ]
+  },
+  "rel": "libvulkan.so.1"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "EXEC",
+  "interp": "/lib64/ld-linux-x86-64.so.2",
+  "needed": [
+   "libdl.so.2",
+   "librt.so.1",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libpthread.so.0",
+   "libc.so.6",
+   "ld-linux-x86-64.so.2"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.17",
+  "libcxxabi_min": "3.4.20",
+  "needs_versions": {
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "ld-linux-x86-64.so.2": [
+    "GLIBC_2.3"
+   ],
+   "libdl.so.2": [
+    "GLIBC_2.2.5"
+   ],
+   "librt.so.1": [
+    "GLIBC_2.2.5"
+   ],
+   "libstdc++.so.6": [
+    "GLIBCXX_3.4.20",
+    "CXXABI_1.3.1",
+    "GLIBCXX_3.4.13",
+    "GLIBCXX_3.4.9",
+    "GLIBCXX_3.4.14",
+    "GLIBCXX_3.4.11",
+    "GLIBCXX_3.4.15",
+    "GLIBCXX_3.4.19",
+    "CXXABI_1.3",
+    "GLIBCXX_3.4"
+   ],
+   "libpthread.so.0": [
+    "GLIBC_2.3.3",
+    "GLIBC_2.2.5",
+    "GLIBC_2.3.2"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.11",
+    "GLIBC_2.17",
+    "GLIBC_2.9",
+    "GLIBC_2.3",
+    "GLIBC_2.7",
+    "GLIBC_2.14",
+    "GLIBC_2.8",
+    "GLIBC_2.3.2",
+    "GLIBC_2.3.4",
+    "GLIBC_2.2.5"
+   ]
+  },
+  "rel": "netdisk_service"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "EXEC",
+  "interp": "/lib64/ld-linux-x86-64.so.2",
+  "needed": [
+   "libpython3.6m.so.1.0",
+   "libpthread.so.0",
+   "libdl.so.2",
+   "libutil.so.1",
+   "libm.so.6",
+   "libc.so.6"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.3.4",
+  "libcxxabi_min": null,
+  "needs_versions": {
+   "libc.so.6": [
+    "GLIBC_2.3.4",
+    "GLIBC_2.2.5"
+   ]
+  },
+  "rel": "python3"
+ },
+ {
+  "bits": 64,
+  "machine": "x86-64",
+  "type": "DYN",
+  "interp": null,
+  "needed": [
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libpthread.so.0",
+   "libc.so.6"
+  ],
+  "rpath": [],
+  "runpath": [],
+  "glibc_min": "2.2.5",
+  "libcxxabi_min": null,
+  "needs_versions": {
+   "libc.so.6": [
+    "GLIBC_2.2.5"
+   ]
+  },
+  "rel": "quiethours.node"
+ }
+]

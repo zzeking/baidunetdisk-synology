@@ -1,0 +1,74 @@
+# 百度网盘 8.9.7 —— 群晖 Container Manager / docker compose 编排文件
+#
+# 用法（群晖 DSM 7.2+）：
+#   1. 套件中心装好 Container Manager
+#   2. File Station 在 /volume1/docker/ 下建 baidunetdisk 文件夹，把本文件放进去
+#   3. Container Manager → 项目 → 新增 → 选择该文件夹 → 下一步 → 完成
+#   4. 浏览器打开 http://NAS地址:6080 即可，不用带任何参数
+#
+# 或者用 SSH：
+#   cd /volume1/docker/baidunetdisk && docker compose up -d
+#
+# 手机上装个 VNC 客户端也可以直连 5900 端口，不用开浏览器。
+
+services:
+  baidunetdisk:
+    image: zzeking/baidunetdisk:8.9.7
+    container_name: baidunetdisk
+    # 镜像是 amd64 的，明确声明可以让 ARM 机型在拉取阶段就报错，而不是运行时莫名其妙失败
+    platform: linux/amd64
+    restart: unless-stopped
+
+    environment:
+      # ================= 下面三处必须按你的 NAS 修改 =================
+      # 用 `id 你的用户名` 查询。DSM 首个普通用户通常是 1026，组是 100。
+      # 这两个值得和下载目录的属主一致，否则容器里写不进去。
+      PUID: "1026"
+      PGID: "100"
+
+      # 留空的后果是：任何能访问 6080 端口的人都能直接操作你的网盘。
+      VNC_PASSWORD: "改成你自己的密码"
+      # =============================================================
+
+      TZ: "Asia/Shanghai"
+
+      # 虚拟桌面分辨率。登录窗口被客户端固定成 905x547，
+      # 想让它几乎铺满、没有黑边，就改成 960x600。
+      SCREEN_WIDTH: "1440"
+      SCREEN_HEIGHT: "900"
+      SCREEN_DEPTH: "24"
+
+      # 应用异常退出后自动重启（1=是，0=容器直接结束）
+      APP_RESTART: "1"
+
+    ports:
+      - "6080:6080"   # noVNC 网页界面，浏览器访问
+      - "5900:5900"   # 原生 VNC；只用网页的话可以删掉这一行
+
+    volumes:
+      # 左边改成你的实际路径，右边不要改
+      - /volume1/docker/baidunetdisk/config:/config   # 登录态/设置/传输记录，必须持久化
+      - /volume1/downloads:/downloads                 # 下载文件的落盘位置
+
+    # Chromium 需要较大的共享内存，Docker 默认 64MB 会让大目录列表直接崩溃
+    shm_size: "1gb"
+
+    # 百度网盘用 SQLCipher 加密本地数据库，需要锁定内存页。
+    # 默认 memlock 限制太小，日志会持续刷 "sqlcipher_mlock: errno=12"。
+    ulimits:
+      memlock: -1
+
+    # 限制日志体积。不加这一项，json-file 驱动会无限增长，
+    # 长期跑下来能把 NAS 的系统分区吃满。
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # 镜像已内置 HEALTHCHECK，这里不必重复声明。
+    #
+    # 如果想改成自己构建（而不是从 Docker Hub 拉取），把上面两行 image/container_name 保留，
+    # 并在 image 下面加上：
+    # build:
+    #   context: .
