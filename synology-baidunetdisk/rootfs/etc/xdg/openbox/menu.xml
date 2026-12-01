@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  桌面右键菜单。容器里没有任务栏和系统托盘，万一应用窗口被隐藏了，
+  这个菜单就是唯一的复位入口：点一下就结束应用进程，启动脚本会在几秒内
+  把它重新拉起来，窗口也就回来了。
+
+  正常情况下用不到它，因为启动脚本里有窗口看护，窗口消失超过 20 秒会自动重启。
+-->
+<openbox_menu xmlns="http://openbox.org/3.4/menu">
+
+  <menu id="root-menu" label="百度网盘">
+    <item label="重启百度网盘（窗口不见了点这里）">
+      <action name="Execute">
+        <command>pkill -TERM -f /opt/baidunetdisk/baidunetdisk</command>
+      </action>
+    </item>
+    <separator />
+    <item label="关于">
+      <action name="Execute">
+        <command>xmessage -center -title "百度网盘容器" "访问方式：浏览器打开 http://NAS地址:6080&#10;&#10;建议设置环境变量 VNC_PASSWORD 启用密码保护。&#10;窗口意外消失时，启动脚本会在 20 秒内自动恢复。"</command>
+      </action>
+    </item>
+  </menu>
+
+</openbox_menu>

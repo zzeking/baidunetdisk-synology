@@ -242,6 +242,11 @@ http://你的NAS地址:6080
 
 **退出**：直接关浏览器标签即可，应用会继续在后台跑、继续传输。
 
+**注意：点窗口右上角的 X 不等于退出。** 百度网盘在那里是「最小化到系统托盘」，
+而容器桌面里没有托盘也没有任务栏，窗口会就此消失。镜像内置了**窗口看护**：
+进程还活着但窗口消失超过 20 秒，会自动重启应用把界面恢复回来（实测 18 秒左右）。
+如果不想等，在**桌面空白处右键 → 重启百度网盘**即可。
+
 ---
 
 ## 7. 参数速查
@@ -260,6 +265,8 @@ http://你的NAS地址:6080
 | `NOVNC_PORT` | `6080` | noVNC 的 web 端口 |
 | `VNC_PORT` | `5900` | 原生 VNC 端口 |
 | `APP_RESTART` | `1` | 应用崩溃后是否自动重启（`0` = 容器直接退出） |
+| `APP_KEEP_VISIBLE` | `1` | 窗口看护：进程还在但窗口消失了就自动重启应用（`0` = 关闭看护） |
+| `APP_HIDE_GRACE` | `20` | 窗口消失多少秒后触发重启，默认 20 秒 |
 
 **查自己的 uid/gid**：
 
@@ -291,6 +298,7 @@ ls -lnd /volume1/downloads
 | 扫码后提示设备异常 / 要短信验证 | 百度账号风控，与移植无关，按提示走手机验证 |
 | 端口 6080 / 5900 被占用 | 改 `-p 6081:6080`，访问时用 6081 |
 | 窗口太小 / 字太糊 | 调大 `SCREEN_WIDTH`/`SCREEN_HEIGHT`；noVNC 里点齿轮 → Scaling mode 选 `Remote Resizing` |
+| **点了右上角 X 之后桌面变空** | 百度网盘点 X 是「最小化到托盘」而不是退出，容器里没有托盘所以窗口找不回来。镜像内置了窗口看护，20 秒内会自动把应用拉回来；急的话在**桌面空白处右键 → 重启百度网盘** |
 | 登录窗口四周一圈黑边 | **正常现象**。登录窗口被应用硬固定成 905×547（`WM_NORMAL_HINTS` 里 min size == max size），任何窗口管理器都最大化不了。想几乎无黑边就把 `SCREEN_WIDTH=960`、`SCREEN_HEIGHT=600` |
 | 日志里反复出现 `Failed to connect to the bus` | Chromium 探测 desktop portal 的固定输出，无头容器里必然出现，不影响任何功能 |
 | 日志里出现 `dri3 extension not supported` | Xvfb 没有 DRI3，配合 `--disable-gpu` 走软件渲染，正常 |
@@ -364,8 +372,10 @@ docker rmi baidunetdisk:8.9.7
 | 界面是否真的渲染 | 从容器内截取 X 根窗口 | ✅ 见 `docs/screenshot-login.png`，中文与二维码正常 |
 | 崩溃能否自愈 | `pkill` 掉主程序观察 | ✅ 退出码 133 → 10 秒后自动重启，进程恢复 |
 | 配置是否落在卷上 | 检查宿主机 `/config` 映射目录 | ✅ 生成 `baidunetdisk/`、`autostart/`，未污染镜像内路径 |
-| 发布到 Docker Hub | Registry v2 API 比对 config digest | ✅ `sha256:3d92847b…` 与本地镜像 ID 完全一致 |
+| 发布到 Docker Hub | Registry v2 API 比对 config digest | ✅ `sha256:c244ab68…` 与本地镜像 ID 完全一致 |
 | 根路径直接进界面 | `curl /` + WebSocket 握手 | ✅ 返回入口页，`/websockify` 升级为 101 |
+| 点 X 后窗口能否恢复 | 实测关闭窗口并观察 45 秒 | ✅ 18 秒后自动重启应用，窗口恢复 |
+| 桌面右键菜单 | `xdotool` 右键点击 + 截图核对 | ✅ 两个菜单项正常弹出，中文渲染正确 |
 
 实测环境：**Ubuntu 20.04.6 LTS / x86_64 / 2 核 / 8 GB / Docker 28.1.1**，容器以 `PUID=1000` 运行，
 日志与上述结论一致。DSM 侧只需把 `PUID`/`PGID` 换成 NAS 上的实际值。

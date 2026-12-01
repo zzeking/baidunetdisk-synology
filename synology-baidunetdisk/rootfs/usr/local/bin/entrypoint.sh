@@ -27,6 +27,9 @@ VNC_PASSWORD="${VNC_PASSWORD:-}"
 VNC_PORT="${VNC_PORT:-5900}"
 NOVNC_PORT="${NOVNC_PORT:-6080}"
 APP_RESTART="${APP_RESTART:-1}"
+# 窗口看护：进程活着但窗口消失了就重启应用（见文件末尾的说明）
+APP_KEEP_VISIBLE="${APP_KEEP_VISIBLE:-1}"
+APP_HIDE_GRACE="${APP_HIDE_GRACE:-20}"
 
 # --------------------------------------------------------------------------
 # 参数校验：数值不对时早失败，比 Chromium 崩溃好排查
@@ -151,6 +154,14 @@ AUX_ENV=(env -u XDG_CONFIG_HOME -u XDG_CACHE_HOME -u XDG_DATA_HOME HOME=/tmp TMP
 # 注意：登录窗口被应用硬固定成 905x547（WM_NORMAL_HINTS 里 min size == max size），
 # 任何窗口管理器都最大化不了它，桌面比它大就必然留黑边，这是正常现象而非故障。
 # 想让画面更紧凑，把 SCREEN_WIDTH/SCREEN_HEIGHT 调成接近 960x600 即可。
+
+# openbox 的配置放在 /tmp（AUX_ENV 里把 HOME 指过去了），每次启动都重新铺一遍，
+# 内容是镜像里 /etc/xdg/openbox 下的默认配置加我们自己加的右键菜单。
+mkdir -p /tmp/.config/openbox
+for f in rc.xml menu.xml; do
+  [[ -f "/etc/xdg/openbox/$f" ]] && cp -f "/etc/xdg/openbox/$f" "/tmp/.config/openbox/$f"
+done
+
 "${AUX_ENV[@]}" openbox --sm-disable >/tmp/openbox.log 2>&1 &
 sleep 0.5
 
@@ -189,12 +200,46 @@ fi
 # --disable-dev-shm-usage : Docker 默认 /dev/shm 仅 64M，大目录列表会直接崩
 # --disable-gpu           : 无真实 GPU，走软件合成，避免 SwiftShader 报错
 APP_FLAGS=(--no-sandbox --disable-dev-shm-usage --disable-gpu)
+
+# 「点 X 应用就消失」的成因：
+# 百度网盘点右上角 X 时并不退出，而是最小化到系统托盘。容器桌面里没有托盘、
+# 也没有任务栏，窗口一被隐藏就再没有任何入口能把它调回来 —— 进程还活着，
+# 所以"等进程退出再重启"的循环永远不会触发，用户只能重启容器。
+# 对策：除了等进程退出，还盯住窗口数量。一旦窗口曾经出现过、之后连续消失
+# 超过 APP_HIDE_GRACE 秒，就结束进程让主循环重新拉起，界面自动回来。
+window_count() {
+  DISPLAY="$XVFB_DISPLAY" wmctrl -l 2>/dev/null | wc -l | tr -d ' '
+}
+
+run_app_once() {
+  gosu "$APP_USER" "$APP_BIN" "${APP_FLAGS[@]}" &
+  local pid=$! shown=0 hidden=0 n rc=0
+  while kill -0 "$pid" 2>/dev/null; do
+    sleep 5
+    n=$(window_count)
+    if [[ "${n:-0}" -gt 0 ]]; then
+      shown=1
+      hidden=0
+    elif [[ "$shown" == "1" && "$APP_KEEP_VISIBLE" == "1" ]]; then
+      hidden=$((hidden + 5))
+      if (( hidden >= APP_HIDE_GRACE )); then
+        warn "窗口已消失 ${hidden} 秒（多半是被最小化到托盘），重启应用以恢复界面"
+        kill -TERM "$pid" 2>/dev/null || true
+        pkill -TERM -f "$APP_BIN" 2>/dev/null || true
+        break
+      fi
+    fi
+  done
+  wait "$pid" 2>/dev/null || rc=$?
+  return "$rc"
+}
+
 attempt=0
 while : ; do
   attempt=$((attempt + 1))
   log "启动百度网盘（第 ${attempt} 次）"
   rc=0
-  gosu "$APP_USER" "$APP_BIN" "${APP_FLAGS[@]}" || rc=$?
+  run_app_once || rc=$?
   log "百度网盘退出，退出码 ${rc}"
   [[ "$APP_RESTART" == "1" ]] || { log "APP_RESTART=0，容器结束"; exit "$rc"; }
   sleep 10

@@ -60,7 +60,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       libgl1 libegl1 \
       libsecret-1-0 libnotify4 \
     && apt-get install -y --no-install-recommends \
-      xvfb x11vnc openbox xauth x11-utils xkb-data \
+      xvfb x11vnc openbox xauth x11-utils xkb-data wmctrl \
       novnc websockify \
       dbus-x11 gosu procps tini \
       locales tzdata ca-certificates xdg-utils \
@@ -111,7 +111,9 @@ ENV LANG=zh_CN.UTF-8 \
     SCREEN_DEPTH=24 \
     NOVNC_PORT=6080 \
     VNC_PORT=5900 \
-    APP_RESTART=1
+    APP_RESTART=1 \
+    APP_KEEP_VISIBLE=1 \
+    APP_HIDE_GRACE=20
 
 VOLUME ["/config", "/downloads"]
 EXPOSE 5900 6080
