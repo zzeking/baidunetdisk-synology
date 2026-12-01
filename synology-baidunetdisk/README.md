@@ -295,6 +295,7 @@ ls -lnd /volume1/downloads
 | 日志里反复出现 `Failed to connect to the bus` | Chromium 探测 desktop portal 的固定输出，无头容器里必然出现，不影响任何功能 |
 | 日志里出现 `dri3 extension not supported` | Xvfb 没有 DRI3，配合 `--disable-gpu` 走软件渲染，正常 |
 | 提示有新版本可更新 | 忽略。更新会替换容器内程序，导致与镜像版本不一致；要升级请重新构建镜像 |
+| **NAS 重启后要手动启动容器** | 重启策略被标记为「手动停止」。见第 13 节 |
 
 常用运维命令：
 
@@ -413,3 +414,51 @@ python tools\deps_coverage.py work\elf-report.json
 替代思路（不是本包的方案，仅供参考）：用 `BaiduPCS-Go` 这类第三方 CLI 直接对接网盘 API，
 纯命令行、无 GUI、可脚本化。缺点是功能远少于官方客户端（没有相册、同步盘、在线预览等），
 且有账号安全风险。本包选择官方客户端 + 容器，是为了保住功能完整性和登录态合法性。
+
+---
+
+## 13. 让 NAS 重启后自动恢复
+
+如果每次重启 NAS 后都要手动去 Container Manager 点「启动」，按下面两步处理。
+
+### 第 1 步：把重启策略改成 always
+
+`unless-stopped` 的语义是「**除非它被显式停止过**」。只要点过一次「停止」（或执行过
+`docker stop`），容器就被打上「手动停止」的标记，之后重启再多次也不会自己起来。
+`always` 不理会这个标记，Docker 守护进程一启动就把容器拉起。
+
+配套的 `docker-compose.yml` 已经改成 `always`。容器如果已经在跑，**不用重建**，
+直接改现有容器的策略：
+
+```bash
+sudo docker update --restart always baidunetdisk
+sudo docker inspect -f '当前重启策略: {{.HostConfig.RestartPolicy.Name}}' baidunetdisk
+```
+
+第二条命令应输出 `always`。
+
+### 第 2 步：加一个开机触发的任务（保险）
+
+DSM 的 Container Manager 在开机早期偶尔会把项目标记为停止，加一个开机任务兜底：
+
+1. 把 `tools/dsm-boot-start.sh` 传到 NAS，例如 `/volume1/docker/baidunetdisk/`
+2. 控制面板 → **任务计划** → 新增 → **触发的任务** → **用户自定义的脚本**
+3. 事件选 **开机**，用户选 **root**，命令填：
+
+   ```bash
+   sh /volume1/docker/baidunetdisk/dsm-boot-start.sh
+   ```
+
+4. 保存后右键该任务 → **运行**，先手工验证一次
+
+脚本会等 Docker 守护进程就绪（最多 120 秒）再拉起容器，容器本来就在运行则什么都不做。
+日志写到 `/var/log/baidunetdisk-boot.log`。
+
+### 怎么验证真的修好了
+
+```bash
+sudo docker stop baidunetdisk      # 故意停掉，模拟"手动停止过"的状态
+```
+
+然后重启 NAS，等 2 分钟，浏览器直接打开 `http://NAS地址:6080`。
+能进界面就说明配置生效；若还不行，看 `/var/log/baidunetdisk-boot.log` 记录了哪一步失败。

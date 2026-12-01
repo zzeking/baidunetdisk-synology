@@ -45,7 +45,7 @@ cmd_run() {
   echo ">> 启动容器 $CONTAINER"
   docker run -d --name "$CONTAINER" \
     --platform linux/amd64 \
-    --restart unless-stopped \
+    --restart always \
     --shm-size=1g \
     --ulimit memlock=-1 \
     -e PUID="${PUID:-1026}" \

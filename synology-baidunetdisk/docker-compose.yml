@@ -17,7 +17,12 @@ services:
     container_name: baidunetdisk
     # 镜像是 amd64 的，明确声明可以让 ARM 机型在拉取阶段就报错，而不是运行时莫名其妙失败
     platform: linux/amd64
-    restart: unless-stopped
+    # 必须用 always 而不是 unless-stopped：
+    # unless-stopped 的含义是「除非被显式停止过」，也就是说只要你在 Container Manager
+    # 里点过一次「停止」（或跑过 docker stop），这个容器就被标记为手动停止，
+    # 之后 NAS 重启多少次它都不会自己起来，只能手动再点一次启动。
+    # always 不理会之前的停止状态，Docker 守护进程一启动就把容器拉起来。
+    restart: always
 
     environment:
       # ================= 下面三处必须按你的 NAS 修改 =================
