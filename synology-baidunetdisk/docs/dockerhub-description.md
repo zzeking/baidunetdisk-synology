@@ -29,6 +29,7 @@ docker run -d --name baidunetdisk \
   --restart unless-stopped \
   --shm-size=1g \
   --ulimit memlock=-1 \
+  --tmpfs /tmp:size=2g,exec \
   -e PUID=1026 -e PGID=100 \
   -e TZ=Asia/Shanghai \
   -e VNC_PASSWORD='换成你自己的密码' \
@@ -36,7 +37,7 @@ docker run -d --name baidunetdisk \
   -v /你的路径/config:/config \
   -v /你的路径/downloads:/downloads \
   -p 6080:6080 -p 5900:5900 \
-  zzeking/baidunetdisk:8.9.7
+  zzeking/baidunetdisk:8.9.7-r2
 ```
 
 打开浏览器访问：
@@ -78,6 +79,12 @@ http://你的地址:6080
 | `APP_KEEP_VISIBLE` | `1` | 窗口看护：进程还在但窗口消失了就自动重启应用 |
 | `APP_HIDE_GRACE` | `20` | 窗口消失多少秒后触发重启 |
 
+> `--tmpfs /tmp:size=2g,exec` 不是可有可无的：应用以 `--disable-dev-shm-usage` 启动，
+> Chromium 会把共享内存临时文件写进容器 `/tmp`，应用被 kill / 崩溃时不会回收。
+> 漏了这条，一旦应用陷入崩溃重启循环，容器可写层会在几天内被写满（实测两周 199GB）。
+> 带上 `exec` 是必须的 —— tmpfs 默认 `noexec`，否则应用启动就报
+> `failed to map segment from shared object`。
+
 ## 目录说明
 
 | 容器内路径 | 用途 |
@@ -105,5 +112,20 @@ http://你的地址:6080
 
 ## 标签
 
-- `8.9.7` — 对应客户端版本
+- `8.9.7-r2` — 当前发布版（客户端 8.9.7，镜像修订 2）
+- `8.9.7` — 初版，**建议升级到 `-r2`**：`/config` 不可写时会陷入崩溃重启，并把临时文件
+  泄到容器 `/tmp`，两周可吃掉 200GB 宿主机磁盘；`-r2` 修掉了这个问题
 - `latest` — 当前最新版本
+
+## 更新记录
+
+**8.9.7-r2**
+
+- 入口脚本启动时自动纠正 `/config` 权限，改正后仍不可写会在日志里明确告警
+  （初版在 `/config` 是 `0555` 时会无限崩溃重启，日志只有一句 `Failed to get 'userData' path`）
+- 入口脚本在应用退出后清理 `/tmp/.org.chromium.Chromium.*` 孤儿文件；
+  确认没有应用进程时才删，不会碰到正在用的文件
+- compose / `build.sh` 给 `/tmp` 加了 `tmpfs`（`size=2g`，**必须带 `exec`**）
+- 窗口看护增加 `xprop` 兜底（读 EWMH 的 `_NET_CLIENT_LIST`，与 `wmctrl -l` 同源）：
+  初版发布镜像里实际没有 `wmctrl`（安装列表里有、镜像里却没有），看护因此从未生效；
+  `-r2` 重新确认并补回 `wmctrl`，兜底留给自定义构建

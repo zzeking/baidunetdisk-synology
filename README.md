@@ -4,7 +4,7 @@
 内置 Xvfb + openbox + x11vnc + noVNC，让**没有任何图形环境**的机器（群晖 DSM、无头 Linux 服务器）
 能用浏览器操作完整的官方客户端。
 
-已发布镜像：**`zzeking/baidunetdisk:8.9.7`**（Docker Hub，linux/amd64，约 1.58 GB）
+已发布镜像：**`zzeking/baidunetdisk:8.9.7-r2`**（Docker Hub，linux/amd64，约 1.58 GB）
 
 ```bash
 docker run -d --name baidunetdisk --platform linux/amd64 \
@@ -12,7 +12,7 @@ docker run -d --name baidunetdisk --platform linux/amd64 \
   -e PUID=1026 -e PGID=100 -e VNC_PASSWORD='你的密码' \
   -v /volume1/docker/baidunetdisk/config:/config \
   -v /volume1/downloads:/downloads \
-  -p 6080:6080 zzeking/baidunetdisk:8.9.7
+  -p 6080:6080 zzeking/baidunetdisk:8.9.7-r2
 ```
 
 浏览器打开 `http://你的地址:6080` 即可，无需任何 URL 参数。

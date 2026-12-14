@@ -38,7 +38,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 
 LABEL org.opencontainers.image.title="baidunetdisk" \
       org.opencontainers.image.description="百度网盘 Linux 客户端 8.9.7 (amd64)，内置 Xvfb/noVNC，可用于群晖 DSM 7.2+ 等无显示环境的 NAS" \
-      org.opencontainers.image.version="8.9.7" \
+      org.opencontainers.image.version="8.9.7-r2" \
       org.opencontainers.image.licenses="Proprietary" \
       org.opencontainers.image.base.name="docker.io/library/debian:12-slim"
 

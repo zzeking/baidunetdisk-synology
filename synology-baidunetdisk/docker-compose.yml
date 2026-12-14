@@ -13,7 +13,7 @@
 
 services:
   baidunetdisk:
-    image: zzeking/baidunetdisk:8.9.7
+    image: zzeking/baidunetdisk:8.9.7-r2
     container_name: baidunetdisk
     # 镜像是 amd64 的，明确声明可以让 ARM 机型在拉取阶段就报错，而不是运行时莫名其妙失败
     platform: linux/amd64
@@ -57,6 +57,17 @@ services:
 
     # Chromium 需要较大的共享内存，Docker 默认 64MB 会让大目录列表直接崩溃
     shm_size: "1gb"
+
+    # 给 /tmp 一个上限，别让它写进容器可写层。
+    # 应用以 --disable-dev-shm-usage 启动，Chromium 会把共享内存段写成
+    # /tmp/.org.chromium.Chromium.XXXXXX；应用被 kill / 崩溃时这些文件不会被回收。
+    # 实测一个陷入崩溃重启的容器，两周内在 /tmp 堆出 199GB，直接把 NAS 的存储池写满。
+    # tmpfs 随容器生命周期自动清空；entrypoint 里还有一层「无应用进程就清理」的兜底。
+    #
+    # 必须带 exec：tmpfs 默认是 noexec，Chromium 映射这些共享内存会报
+    # "failed to map segment from shared object"，应用直接起不来。
+    tmpfs:
+      - /tmp:size=2g,mode=1777,exec
 
     # 百度网盘用 SQLCipher 加密本地数据库，需要锁定内存页。
     # 默认 memlock 限制太小，日志会持续刷 "sqlcipher_mlock: errno=12"。

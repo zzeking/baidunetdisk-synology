@@ -4,8 +4,8 @@
 set -euo pipefail
 
 REPO="zzeking/baidunetdisk"
-TAG="8.9.7"
-LOCAL_TAG="baidunetdisk:8.9.7"
+TAG="8.9.7-r2"
+LOCAL_TAG="baidunetdisk:8.9.7-r2"
 
 TOKEN=$(curl -s "https://auth.docker.io/token?service=registry.docker.io&scope=repository:${REPO}:pull" \
         | python3 -c 'import sys,json; print(json.load(sys.stdin)["token"])')

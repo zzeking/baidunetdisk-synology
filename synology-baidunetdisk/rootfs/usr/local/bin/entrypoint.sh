@@ -17,6 +17,24 @@ log()  { printf '[%s] %s\n' "$(date '+%F %T')" "$*"; }
 warn() { log "WARN: $*" >&2; }
 die()  { log "FATAL: $*" >&2; exit 1; }
 
+# --------------------------------------------------------------------------
+# /tmp 里的 Chromium 孤儿临时文件
+# --------------------------------------------------------------------------
+# 应用以 --disable-dev-shm-usage 启动，Chromium 于是把共享内存段写成
+# /tmp/.org.chromium.Chromium.XXXXXX。正常退出会自己删，被 kill / 崩溃时不会，
+# 每次重启漏下一组（约 1.7MB）。曾经一个容器在十几万次崩溃重启后堆出 199GB，
+# 把 NAS 的存储池写满，才被发现。
+#
+# 判据是「没有应用进程在跑」：这些文件属于已经死掉的那次运行，删掉不会碰到当前实例。
+# 用进程名（comm）而不是 pgrep -f：-f 会匹配整条命令行，连 "export APP_BIN=..."
+# 这种自己人也会被当成应用，清理就永远不触发。
+clean_app_tmp() {
+  # 没有 pgrep 就宁可不删：判断不了应用是否在跑，删了可能碰到正在用的文件
+  command -v pgrep >/dev/null 2>&1 || return 0
+  pgrep -x "$(basename "$APP_BIN")" >/dev/null 2>&1 && return 0
+  find /tmp -maxdepth 1 -name '.org.chromium.Chromium.*' -delete 2>/dev/null || true
+}
+
 PUID="${PUID:-1026}"
 PGID="${PGID:-100}"
 TZ="${TZ:-Asia/Shanghai}"
@@ -61,6 +79,9 @@ mkdir -p /config /downloads "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_DATA_HOME
          /tmp/.X11-unix
 chmod 1777 /tmp/.X11-unix
 
+# 容器重启后 /tmp 可能还留着上一次的孤儿文件（/tmp 绑到宿主机目录时尤其如此）
+clean_app_tmp
+
 # 让应用的默认下载落点也指向共享盘
 [[ -e /config/Downloads ]] || ln -sfn /downloads /config/Downloads
 
@@ -81,6 +102,18 @@ fi
 chown -R "$PUID:$PGID" /config "$XDG_CACHE_HOME" "$XDG_DATA_HOME" 2>/dev/null || true
 chown "$PUID:$PGID" /downloads 2>/dev/null || true
 chown -R "$PUID:$PGID" /opt/baidunetdisk 2>/dev/null || true
+
+# /config 是宿主机 bind mount 进来的，权限完全由宿主机决定。若它是 0555
+# （File Station 新建的文件夹、或从别的机器拷过来都是这样），应用就写不了自己的
+# userData，Electron 抛 "Failed to get 'userData' path" 直接退出；配上 APP_RESTART=1
+# 就成了每 10 秒一次的崩溃循环，每次崩溃还往 /tmp 漏一组临时文件。
+# chmod 不跟随符号链接，所以 /config/Downloads -> /downloads 不会被递归进去。
+if ! chmod -R u+rwX /config 2>/dev/null; then
+  warn "无法修正 /config 权限（可能是只读挂载），应用可能存不下登录态"
+fi
+if ! gosu "$APP_USER" test -w "$XDG_CONFIG_HOME" 2>/dev/null; then
+  warn "/config 对 $APP_USER 仍不可写，检查宿主机目录的属主和权限（需要 $PUID:$PGID 可写）"
+fi
 
 # --------------------------------------------------------------------------
 # dbus
@@ -207,8 +240,19 @@ APP_FLAGS=(--no-sandbox --disable-dev-shm-usage --disable-gpu)
 # 所以"等进程退出再重启"的循环永远不会触发，用户只能重启容器。
 # 对策：除了等进程退出，还盯住窗口数量。一旦窗口曾经出现过、之后连续消失
 # 超过 APP_HIDE_GRACE 秒，就结束进程让主循环重新拉起，界面自动回来。
+#
+# 计数口径必须是「窗口管理器管理的窗口」而不是「X 服务器上的所有窗口」：
+# 最小化到托盘的窗口仍然存在，只是不再被 WM 管理。wmctrl -l 和 EWMH 的
+# _NET_CLIENT_LIST 是同一份数据，两种取法等价。
 window_count() {
-  DISPLAY="$XVFB_DISPLAY" wmctrl -l 2>/dev/null | wc -l | tr -d ' '
+  if command -v wmctrl >/dev/null 2>&1; then
+    DISPLAY="$XVFB_DISPLAY" wmctrl -l 2>/dev/null | wc -l | tr -d ' '
+    return 0
+  fi
+  # 初版发布出去的镜像里实测没有 wmctrl（安装列表里有、实际却不在），当时只走上面
+  # 那条路，n 恒为 0，看护从没生效过。这里读 openbox 维护的 EWMH 窗口列表兜底。
+  DISPLAY="$XVFB_DISPLAY" xprop -root _NET_CLIENT_LIST 2>/dev/null \
+    | awk -F'#' '/window id #/ { n = split($2, a, ","); c += n } END { print c + 0 }'
 }
 
 run_app_once() {
@@ -231,10 +275,22 @@ run_app_once() {
     fi
   done
   wait "$pid" 2>/dev/null || rc=$?
+  # 这一次运行已经结束，把它在 /tmp 里留下的 Chromium 临时文件收掉，
+  # 免得崩溃循环时一路积到把宿主机磁盘写满
+  clean_app_tmp
   return "$rc"
 }
 
 attempt=0
+if [[ "$APP_KEEP_VISIBLE" == "1" ]]; then
+  if command -v wmctrl >/dev/null 2>&1; then
+    log "窗口看护：用 wmctrl 计数"
+  elif command -v xprop >/dev/null 2>&1; then
+    log "窗口看护：镜像里没有 wmctrl，改用 xprop 读 _NET_CLIENT_LIST"
+  else
+    warn "wmctrl 和 xprop 都没有，窗口消失后无法自动把界面拉回来"
+  fi
+fi
 while : ; do
   attempt=$((attempt + 1))
   log "启动百度网盘（第 ${attempt} 次）"

@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-IMAGE="${IMAGE:-baidunetdisk:8.9.7}"
+IMAGE="${IMAGE:-baidunetdisk:8.9.7-r2}"
 CONTAINER="${CONTAINER:-baidunetdisk}"
 CONFIG_DIR="${CONFIG_DIR:-/volume1/docker/baidunetdisk/config}"
 DOWNLOAD_DIR="${DOWNLOAD_DIR:-/volume1/downloads}"
@@ -48,6 +48,7 @@ cmd_run() {
     --restart always \
     --shm-size=1g \
     --ulimit memlock=-1 \
+    --tmpfs /tmp:size=2g,exec \
     -e PUID="${PUID:-1026}" \
     -e PGID="${PGID:-100}" \
     -e TZ="${TZ:-Asia/Shanghai}" \

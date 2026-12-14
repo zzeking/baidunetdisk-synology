@@ -5,6 +5,13 @@
 
 目标环境：**x86_64 机型 + DSM 7.2 / 7.3 + Container Manager**
 
+> 当前发布版 **`zzeking/baidunetdisk:8.9.7-r2`**（客户端仍是 8.9.7，`-r2` 是镜像修订号）。
+> 相比初版修了两个会慢慢吃掉 NAS 磁盘的问题，升级请见第 9 节。
+> 变更摘要：`/config` 不可写导致应用崩溃重启（现在启动时自动纠正权限并告警）、
+> 崩溃重启时泄漏在容器 `/tmp` 的 Chromium 临时文件（现在入口脚本会清、compose 用 tmpfs 限容）、
+> 窗口看护此前依赖 `wmctrl`，而初版发布镜像里其实没有这个命令、看护从未生效
+> （`-r2` 补回 `wmctrl`，并加了 `xprop` 兜底）。
+
 ---
 
 ## 0. 一句话结论
@@ -98,20 +105,21 @@ synology-baidunetdisk/
 镜像已发布到 Docker Hub（**公开仓库**）：`zzeking/baidunetdisk`
 
 ```bash
-docker pull zzeking/baidunetdisk:8.9.7
+docker pull zzeking/baidunetdisk:8.9.7-r2
 
 docker run -d --name baidunetdisk \
   --platform linux/amd64 \
   --restart unless-stopped \
   --shm-size=1g \
   --ulimit memlock=-1 \
+  --tmpfs /tmp:size=2g,exec \
   -e PUID=1026 -e PGID=100 \
   -e TZ=Asia/Shanghai \
   -e VNC_PASSWORD='你的密码' \
   -v /volume1/docker/baidunetdisk/config:/config \
   -v /volume1/downloads:/downloads \
   -p 6080:6080 -p 5900:5900 \
-  zzeking/baidunetdisk:8.9.7
+  zzeking/baidunetdisk:8.9.7-r2
 ```
 
 拉取体积约 **615 MB**（压缩后），解压后 1.58 GB。
@@ -138,14 +146,14 @@ bash build.sh build
 ```
 
 构建过程大约 5–15 分钟（取决于网速），期间会下载约 400 MB 的依赖包。
-看到 `>> 构建完成: baidunetdisk:8.9.7` 即成功。
+看到 `>> 构建完成: baidunetdisk:8.9.7-r2` 即成功。
 
 **④ 构建后自检（强烈建议，30 秒）**
 
 这一步能提前查出"缺库"问题，比开容器看黑屏快得多：
 
 ```bash
-docker run --rm --entrypoint bash baidunetdisk:8.9.7 -c \
+docker run --rm --entrypoint bash baidunetdisk:8.9.7-r2 -c \
   'ldd /opt/baidunetdisk/baidunetdisk | grep -i "not found" || echo "所有库都已解析"'
 ```
 
@@ -166,6 +174,7 @@ docker run -d --name baidunetdisk \
   --platform linux/amd64 \
   --restart unless-stopped \
   --shm-size=1g \
+  --tmpfs /tmp:size=2g,exec \
   -e PUID=1026 -e PGID=100 \
   -e TZ=Asia/Shanghai \
   -e SCREEN_WIDTH=1440 -e SCREEN_HEIGHT=900 \
@@ -173,7 +182,7 @@ docker run -d --name baidunetdisk \
   -v /volume1/docker/baidunetdisk/config:/config \
   -v /volume1/downloads:/downloads \
   -p 6080:6080 -p 5900:5900 \
-  baidunetdisk:8.9.7
+  baidunetdisk:8.9.7-r2
 ```
 
 ### 方案 B：在电脑上构建，再导入 NAS
@@ -184,8 +193,8 @@ docker run -d --name baidunetdisk \
 
 ```powershell
 cd D:\DeepSeek\BaiduNetdisk\synology-baidunetdisk
-docker build --platform linux/amd64 -t baidunetdisk:8.9.7 .
-docker save baidunetdisk:8.9.7 | gzip -1 > baidunetdisk-image.tar.gz
+docker build --platform linux/amd64 -t baidunetdisk:8.9.7-r2 .
+docker save baidunetdisk:8.9.7-r2 | gzip -1 > baidunetdisk-image.tar.gz
 ```
 
 把 `baidunetdisk-image.tar.gz` 传到 NAS，然后：
@@ -213,7 +222,8 @@ sudo docker load -i /volume1/docker/baidunetdisk-kit/baidunetdisk-image.tar.gz
 4. 浏览器打开 `http://NAS地址:6080`，会自动进入界面。
 
 这份 compose 已经包含 NAS 长期运行需要的全部设置：`shm_size`（防止大目录崩溃）、
-`ulimits.memlock`（消除 SQLCipher 报错）、`logging` 限制（防止日志吃满系统分区）。
+`tmpfs`（`/tmp` 限容，防止容器可写层被临时文件吃满）、`ulimits.memlock`
+（消除 SQLCipher 报错）、`logging` 限制（防止日志吃满系统分区）。
 
 ---
 
@@ -268,6 +278,10 @@ http://你的NAS地址:6080
 | `APP_KEEP_VISIBLE` | `1` | 窗口看护：进程还在但窗口消失了就自动重启应用（`0` = 关闭看护） |
 | `APP_HIDE_GRACE` | `20` | 窗口消失多少秒后触发重启，默认 20 秒 |
 
+> 宿主机侧还有一项建议一定要加：`--tmpfs /tmp:size=2g,exec`
+> （compose 里写成 `tmpfs: ["/tmp:size=2g,mode=1777,exec"]`）。
+> 它决定容器 `/tmp` 的上限，漏了这条，应用一旦陷入崩溃重启循环就可能把 NAS 的存储池写满。
+
 **查自己的 uid/gid**：
 
 ```bash
@@ -292,6 +306,9 @@ ls -lnd /volume1/downloads
 | 浏览器打开白屏 / 一直黑 | 首次启动慢，等 60 秒；再看 `docker logs -f baidunetdisk` 有没有 `启动百度网盘` |
 | 日志里 `error while loading shared libraries` | 缺运行时库。说明换过 deb 版本，按第 11 节的命令重新核对依赖并补包 |
 | 程序启动即退出，退出码非 0 | 看日志。多为内存不足（`free -m` 确认），或 `/dev/shm` 太小（必须 `--shm-size=1g`） |
+| 日志里 `Failed to get 'userData' path`，容器每 10 秒重启一次 | `/config` 对应的宿主机目录不可写（权限 `0555` 之类）。执行 `sudo chown -R 1026:100 <目录> && sudo chmod -R u+rwX <目录>` 后 `docker restart`。入口脚本现在每次启动都会自己纠一遍权限，仍报错就按这条手动查 |
+| 存储池被写满，但卷里 `du` 找不到对应的大文件 | 是**容器可写层**在吃盘：`docker ps -s` 看 `SIZE` 那一列，再用 `sudo du -sh /volume1/@docker/btrfs` 复核。这类增长基本都是应用崩溃重启时泄漏在容器 `/tmp` 里的 Chromium 临时文件（每个约 1.7MB）。重建容器即可清空，长期靠 `--tmpfs /tmp:size=2g,exec` 挡住 |
+| 启动报 `failed to map segment from shared object` | `/tmp` 挂了 tmpfs 但没带 `exec`（tmpfs 默认 `noexec`）。改成 `--tmpfs /tmp:size=2g,exec` |
 | 下载完成但共享文件夹里没有 | 应用内下载目录没改成 `/downloads`；或 `PUID` 与目录属主不一致（文件写到容器内层了） |
 | 中文显示成方块 | 镜像已内置 `fonts-noto-cjk`；若仍异常，检查 `LANG` 是否为 `zh_CN.UTF-8` |
 | 无法输入中文 | 容器内没有输入法，这是正常限制。用 noVNC 左侧控制栏的**剪贴板**粘贴中文 |
@@ -321,6 +338,18 @@ docker exec -it baidunetdisk /usr/local/bin/healthcheck.sh   # 手动健康检�
 **升级到新版本 deb**：把新 deb 放进本目录（**同时只留一个 .deb**），重新 `bash build.sh build`，
 再 `docker rm -f baidunetdisk` 后重新 `run`。`/config` 卷保留登录态，不用重新扫码。
 
+**从 `8.9.7` 升到 `8.9.7-r2`**（只换镜像，不动数据）：
+
+```bash
+docker pull zzeking/baidunetdisk:8.9.7-r2
+docker rm -f baidunetdisk     # 旧容器连同可写层一起删掉，崩溃期间堆在 /tmp 的临时文件随之清空
+# 再按第 5 节重新 docker run，注意补上 --tmpfs /tmp:size=2g,exec
+```
+
+`/config` 是外部卷，登录态和传输列表都在，不会因为换镜像丢失。
+如果旧容器的 `/config` 权限是只读的，`-r2` 启动时会自己改回来；
+想手动确认就 `ls -ld /volume1/docker/baidunetdisk/config`，属主应为 `PUID`、且至少 `755`。
+
 **发布新版本到 Docker Hub**（可选，需要带 Read & Write 权限的访问令牌）：
 
 ```bash
@@ -339,7 +368,7 @@ docker push zzeking/baidunetdisk:latest
 
 ```bash
 docker rm -f baidunetdisk
-docker rmi baidunetdisk:8.9.7
+docker rmi baidunetdisk:8.9.7-r2
 # 确认不再需要后，再删 /volume1/docker/baidunetdisk/config
 ```
 
